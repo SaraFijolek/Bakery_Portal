@@ -28,6 +28,7 @@ public class AdMadiaService : IAdMadiaService
                 MediaId = entity.MediaId,
                 AdId = entity.AdId,
                 MediaType = entity.MediaType,
+                Url = entity.Url,
             }).ToList();
 
             return ResultService<IEnumerable<AdMediaResponseDto>>.GoodResult(
@@ -66,6 +67,7 @@ public class AdMadiaService : IAdMadiaService
                 MediaId = adMediaEntity.MediaId,
                 AdId = adMediaEntity.AdId,
                 MediaType = adMediaEntity.MediaType,
+                Url = adMediaEntity.Url
             };
 
             return ResultService<AdMediaResponseDto>.GoodResult(
@@ -91,6 +93,7 @@ public class AdMadiaService : IAdMadiaService
             {
                 AdId = createAdMediaDto.AdId,
                 MediaType = createAdMediaDto.MediaType,
+                Url = createAdMediaDto.Url
                 // Dodaj inne właściwości zgodnie z twoją strukturą
             };
 
@@ -108,6 +111,7 @@ public class AdMadiaService : IAdMadiaService
                 MediaId = createdAdMedia!.MediaId,
                 AdId = createdAdMedia.AdId,
                 MediaType = createdAdMedia.MediaType,
+                Url = createdAdMedia.Url
             };
 
             return ResultService<AdMediaResponseDto>.GoodResult(
@@ -148,6 +152,7 @@ public class AdMadiaService : IAdMadiaService
             // Manualne mapowanie z DTO na Entity
             existingAdMedia.AdId = updateAdMediaDto.AdId;
             existingAdMedia.MediaType = updateAdMediaDto.MediaType;
+            existingAdMedia.Url = updateAdMediaDto.Url;
             // Dodaj inne właściwości zgodnie z twoją strukturą
 
             _context.Entry(existingAdMedia).State = EntityState.Modified;

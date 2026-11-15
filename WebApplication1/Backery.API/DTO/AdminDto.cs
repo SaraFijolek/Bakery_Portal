@@ -82,13 +82,13 @@ namespace WebApplication2.DTO
         public string Name { get; set; }
         public string? Phone { get; set; }
         public string? AvatarUrl { get; set; }
-        public string Role { get; set; }
+        public string Role { get; set; } = "Admin";
         public bool IsActive { get; set; }
         public bool TwoFactorEnabled { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? LastLogin { get; set; }
         public int FailedLoginAttempts { get; set; }
-        public DateTime? LockedUntil { get; set; }
+        public DateTimeOffset? LockedUntil { get; set; }
 
         // Navigation properties as DTOs
         public List<AdminSessionDto>? AdminSessions { get; set; }

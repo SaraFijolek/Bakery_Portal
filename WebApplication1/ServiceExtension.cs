@@ -29,6 +29,7 @@ namespace WebApplication2
             services.AddScoped<IJwtTokenService, JwtTokenService>();
             services.AddScoped<IEmailSender, EmailSender>();
             services.AddScoped<IStatisticsService, StatisticsService>();
+            services.AddScoped<IAdminRolePermissionsService, AdminRolePermissionsService>();
         }
     }
 }

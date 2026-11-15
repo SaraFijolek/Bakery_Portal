@@ -154,7 +154,8 @@ using (var scope = app.Services.CreateScope())
         {
             UserName = adminEmail,
             Email = adminEmail,
-            EmailConfirmed = true
+            EmailConfirmed = true,
+            LockoutEnabled = false
         };
         var result = await userManager.CreateAsync(adminUser, adminPassword);
         if (result.Succeeded)

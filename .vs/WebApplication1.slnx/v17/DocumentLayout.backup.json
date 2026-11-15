@@ -1,0 +1,198 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.api\\controllers\\usermoderationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.api\\controllers\\usermoderationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\serviceextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\serviceextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.api\\controllers\\adminauditlogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.api\\controllers\\adminauditlogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.api\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.api\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.services\\services\\adminsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.services\\services\\adminsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\backery.api\\controllers\\adminscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\backery.api\\controllers\\adminscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\adrian\\desktop\\korki\\bakery_portal-main\\webapplication1\\webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{f2bd8fb8-fc94-3dae-a733-fd993c73cc87}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.API\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.API\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:26:34.757Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserModerationsController.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\UserModerationsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.API\\Controllers\\UserModerationsController.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\UserModerationsController.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.API\\Controllers\\UserModerationsController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAowC8AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:25:50.751Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ServiceExtension.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\ServiceExtension.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServiceExtension.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\ServiceExtension.cs",
+              "RelativeToolTip": "WebApplication1\\ServiceExtension.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwB8AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:20:17.609Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminAuditLogsController.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AdminAuditLogsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.API\\Controllers\\AdminAuditLogsController.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AdminAuditLogsController.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.API\\Controllers\\AdminAuditLogsController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAiwBwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:13:52.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.API\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.API\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAawD4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:09:08.163Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdminsService.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.Services\\Services\\AdminsService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.Services\\Services\\AdminsService.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.Services\\Services\\AdminsService.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.Services\\Services\\AdminsService.cs",
+              "ViewState": "AgIAAAwCAAAAAAAAAAAiwA4CAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:00:13.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminsController.cs",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AdminsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Backery.API\\Controllers\\AdminsController.cs",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\Backery.API\\Controllers\\AdminsController.cs",
+              "RelativeToolTip": "WebApplication1\\Backery.API\\Controllers\\AdminsController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwB0AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T15:00:08.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\appsettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.json",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\appsettings.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.json",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAUwAkAAAB1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-30T14:54:12.751Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\appsettings.Development.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-30T14:54:11.751Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "WebApplication1.http",
+              "DocumentMoniker": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\WebApplication1.http",
+              "RelativeDocumentMoniker": "WebApplication1\\WebApplication1.http",
+              "ToolTip": "C:\\Users\\Adrian\\Desktop\\Korki\\Bakery_Portal-main\\WebApplication1\\WebApplication1.http",
+              "RelativeToolTip": "WebApplication1\\WebApplication1.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-10-30T14:52:19.918Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

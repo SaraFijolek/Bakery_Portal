@@ -25,9 +25,9 @@ namespace WebApplication2.Controllers
         // GET: api/AdminAuditLogs
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<IEnumerable<AdminAuditLogDto>>> GetAdminAuditLogs()
+        public async Task<ActionResult<IEnumerable<string>>> GetAdminAuditLogs()
         {
-            var result = await _adminAuditLogsService.GetAdminAuditLogsDtoAsync();
+            var result = await _adminAuditLogsService.GetAdminAuditLogsFromFileAsync();
 
             if (result.Success)
                 return StatusCode(result.StatusCode, result.Data);

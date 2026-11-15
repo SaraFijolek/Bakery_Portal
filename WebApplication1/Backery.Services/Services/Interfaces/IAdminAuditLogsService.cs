@@ -5,7 +5,7 @@ namespace WebApplication2.Properties.Services.Interfaces
 {
     public interface IAdminAuditLogsService
     {
-        Task<ResultsService<List<AdminAuditLogListItemDto>>> GetAdminAuditLogsDtoAsync();
+        Task<ResultsService<List<string>>> GetAdminAuditLogsFromFileAsync();
         Task<ResultsService<AdminAuditLogResponseDto>> GetAdminAuditLogByIdDtoAsync(int id);
         Task<ResultsService<AdminAuditLogResponseDto>> CreateAdminAuditLogAsync(CreateAdminAuditLogDto createDto);
         Task<ResultsService<object>> UpdateAdminAuditLogAsync(int id, UpdateAdminAuditLogDto updateDto);

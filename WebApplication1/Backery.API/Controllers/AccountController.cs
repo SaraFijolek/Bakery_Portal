@@ -57,6 +57,11 @@ public class AccountController : ControllerBase
         }
         var roles = await _userManager.GetRolesAsync(user);
         var token = _tokenService.CreateToken(user.Id, roles);
+
+        user.LastLogin = DateTime.Now;
+
+        await _userManager.UpdateAsync(user);
+
         return Ok(new { access_token = token, userId = user.Id });
     }
 

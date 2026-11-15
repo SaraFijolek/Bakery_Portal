@@ -5,6 +5,7 @@ using WebApplication2.Properties.Models;
 using WebApplication2.Properties.Services.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -53,37 +54,43 @@ namespace WebApplication2.Properties.Services
             _context = context;
         }
 
-        // Metody DTO - zaktualizowane z wzorcem ResultService
-        public async Task<ResultsService<List<AdminAuditLogListItemDto>>> GetAdminAuditLogsDtoAsync()
+        // Odczyt logów audytu z pliku dziennego logera (Logs/logs-yyyyMMdd.txt)
+        public async Task<ResultsService<List<string>>> GetAdminAuditLogsFromFileAsync()
         {
             try
             {
-                var logs = await _context.AdminAuditLogs
-                    .Include(log => log.Admin)
-                    .Select(log => new AdminAuditLogListItemDto
-                    {
-                        LogId = log.LogId,
-                        AdminId = log.AdminId,
-                        Action = log.Action,
-                        TargetType = log.TargetType,
-                        TargetId = log.TargetId,
-                        Description = log.Description,
-                        IpAddress = log.IpAddress,
-                        CreatedAt = log.CreatedAt,
-                        AdminUsername = log.Admin.Name,
-                        AdminEmail = log.Admin.Email
-                    })
-                    .ToListAsync();
+                var fileName = $"logs-{DateTime.Now:yyyyMMdd}.txt";
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Logs", fileName);
 
-                return ResultsService<List<AdminAuditLogListItemDto>>.GoodResult(
+                if (!File.Exists(filePath))
+                {
+                    return ResultsService<List<string>>.BadResult(
+                        "Nie znaleziono pliku logów dla dzisiejszego dnia",
+                        404
+                    );
+                }
+
+                List<string> lines;
+                using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (var reader = new StreamReader(stream))
+                {
+                    var content = await reader.ReadToEndAsync();
+                    lines = content
+                        .Split('\n')
+                        .Select(l => l.TrimEnd('\r'))
+                        .Where(l => l.Length > 0)
+                        .ToList();
+                }
+
+                return ResultsService<List<string>>.GoodResult(
                     "Logi audytu zostały pobrane pomyślnie",
                     200,
-                    logs
+                    lines
                 );
             }
             catch (Exception ex)
             {
-                return ResultsService<List<AdminAuditLogListItemDto>>.BadResult(
+                return ResultsService<List<string>>.BadResult(
                     "Błąd podczas pobierania logów audytu",
                     500,
                     new List<string> { ex.Message }

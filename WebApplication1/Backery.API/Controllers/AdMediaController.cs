@@ -180,7 +180,7 @@ namespace WebApplication2.Controllers
 
         // DELETE: api/AdMedia/5
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,User")]
 
         public async Task<IActionResult> DeleteAdMedia(int id)
         {

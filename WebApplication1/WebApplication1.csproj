@@ -7,6 +7,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Backery\**" />
+	  <Content Remove="Backery\**" />
+	  <EmbeddedResource Remove="Backery\**" />
+	  <None Remove="Backery\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.21" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
@@ -21,7 +28,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Backery\Database\" />
 	  <Folder Include="Logs\" />
 	</ItemGroup>
 

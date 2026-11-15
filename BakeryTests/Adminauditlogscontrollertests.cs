@@ -38,27 +38,27 @@ public class AdminAuditLogsControllerTests
     [Fact]
     public async Task GetAdminAuditLogs_ServiceSucceeds_Returns200WithData()
     {
-        var list = new List<AdminAuditLogListItemDto>
+        var lines = new List<string>
         {
-            new() { LogId = 1, Action = "LOGIN", AdminEmail = "admin@x.com" }
+            "2026-10-30 15:53:03.635 +01:00 [DBG] Some log line"
         };
         _serviceMock
-            .Setup(s => s.GetAdminAuditLogsDtoAsync())
-            .ReturnsAsync(Good(list));
+            .Setup(s => s.GetAdminAuditLogsFromFileAsync())
+            .ReturnsAsync(Good(lines));
 
         var result = await _sut.GetAdminAuditLogs();
 
         var obj = result.Result.Should().BeOfType<ObjectResult>().Subject;
         obj.StatusCode.Should().Be(200);
-        obj.Value.Should().BeEquivalentTo(list);
+        obj.Value.Should().BeEquivalentTo(lines);
     }
 
     [Fact]
     public async Task GetAdminAuditLogs_ServiceFails_Returns500WithErrorBody()
     {
         _serviceMock
-            .Setup(s => s.GetAdminAuditLogsDtoAsync())
-            .ReturnsAsync(Bad<List<AdminAuditLogListItemDto>>(500, "DB error"));
+            .Setup(s => s.GetAdminAuditLogsFromFileAsync())
+            .ReturnsAsync(Bad<List<string>>(500, "DB error"));
 
         var result = await _sut.GetAdminAuditLogs();
 

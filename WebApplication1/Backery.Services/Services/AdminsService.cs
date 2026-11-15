@@ -58,12 +58,18 @@ namespace WebApplication2.Properties.Services
         {
             try
             {
+                var adminIds = await _context.UserRoles
+                    .Where(x => x.RoleId == "45857851-65ca-4fe1-bf09-c4f500501a65")
+                    .Select(x => x.UserId)
+                    .ToListAsync();
+
                 var admins = await _context.Users
                     .Include(a => a.AdminSessions)
                     .Include(a => a.AdminAuditLogs)
                     .Include(a => a.UserModerations)
                     .Include(a => a.AdModerations)
                     .Include(a => a.ReportedContents)
+                    .Where(x => adminIds.Contains(x.Id))
                     .ToListAsync();
 
                 var adminDtos = admins.Select(a => MapToAdminsDto(a));
@@ -522,18 +528,17 @@ namespace WebApplication2.Properties.Services
         {
             return new AdminDto
             {
-                //AdminId = admin.AdminId,
-                //Email = admin.Email,
-                //Name = admin.Name,
-                //Phone = admin.Phone,
-                //AvatarUrl = admin.AvatarUrl,
-                //Role = admin.Role,
-                //IsActive = admin.IsActive,
-                //TwoFactorEnabled = admin.TwoFactorEnabled,
-                //CreatedAt = admin.CreatedAt,
-                //LastLogin = admin.LastLogin,
-                //FailedLoginAttempts = admin.FailedLoginAttempts,
-                //LockedUntil = admin.LockedUntil,
+                AdminId = admin.Id,
+                Email = admin.Email,
+                Name = admin.UserName,
+                Phone = admin.PhoneNumber,
+                AvatarUrl = admin.AvatarUrl,
+                IsActive = !admin.LockoutEnabled,
+                TwoFactorEnabled = admin.TwoFactorEnabled,
+                CreatedAt = admin.CreatedAt,
+                LastLogin = admin.LastLogin,
+                FailedLoginAttempts = admin.AccessFailedCount,
+                LockedUntil = admin.LockoutEnd,
             };
         }
     }
