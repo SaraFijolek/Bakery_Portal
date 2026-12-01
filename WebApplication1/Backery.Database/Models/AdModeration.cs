@@ -30,6 +30,6 @@ namespace WebApplication2.Properties.Models
         public virtual Ad Ad { get; set; }
 
         [ForeignKey("AdminId")]
-        public virtual Admin Admin { get; set; }
+        public virtual User Admin { get; set; }
     }
 }

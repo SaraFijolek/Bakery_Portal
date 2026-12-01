@@ -34,6 +34,6 @@ namespace WebApplication2.Properties.Models
 
         // Navigation properties
         [ForeignKey("AdminId")]
-        public virtual Admin Admin { get; set; }
+        public virtual User Admin { get; set; }
     }
 }

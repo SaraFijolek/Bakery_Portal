@@ -8,6 +8,7 @@ using Microsoft.OpenApi.Models;
 using Serilog;
 using System.Security.Claims;
 using System.Text;
+using WebApplication1.Constants;
 using WebApplication2;
 using WebApplication2.Backery.Services.Services;
 using WebApplication2.Properties.Data;
@@ -121,8 +122,6 @@ builder.Services.Service();
 
 
 var app = builder.Build();
-
-
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -132,10 +131,16 @@ using (var scope = app.Services.CreateScope())
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
 
-    foreach (var role in new[] { "Admin", "User" })
+    foreach (var roleName in new[] { "Admin", "User" })
     {
-        if (!await roleManager.RoleExistsAsync(role))
-            await roleManager.CreateAsync(new IdentityRole(role));
+        if (!await roleManager.RoleExistsAsync(roleName))
+        {
+            var newRole = new IdentityRole(roleName);
+            if (roleName == "Admin")
+                newRole.Id = RoleConstants.AdminRoleId;
+
+            await roleManager.CreateAsync(newRole);
+        }
     }
 
     foreach (var user in userManager.Users.ToList())
@@ -143,6 +148,37 @@ using (var scope = app.Services.CreateScope())
         if (!(await userManager.GetRolesAsync(user)).Any())
             await userManager.AddToRoleAsync(user, "User");
     }
+
+    var resources = new[]
+    {
+        "Users", "Ads", "Categories", "Subcategories", "Comments", "Ratings",
+        "Messages", "Notifications", "AdModerations", "UserModerations",
+        "ReportedContents", "AdminAuditLogs", "AdminsSessions", "Roles", "Permissions"
+    };
+    var actions = new[] { "Read", "Write", "Delete" };
+
+    foreach (var resource in resources)
+    {
+        foreach (var action in actions)
+        {
+            var permissionExists = await db.Permissions.AnyAsync(p => p.Resource == resource && p.Action == action);
+            if (!permissionExists)
+                db.Permissions.Add(new Permission { Resource = resource, Action = action });
+        }
+    }
+    await db.SaveChangesAsync();
+
+    var adminRoleId = RoleConstants.AdminRoleId;
+    var allPermissionIds = await db.Permissions.Select(p => p.PermissionId).ToListAsync();
+    var adminPermissionIds = await db.RolePermissions
+        .Where(rp => rp.RoleId == adminRoleId)
+        .Select(rp => rp.PermissionId)
+        .ToListAsync();
+
+    foreach (var permissionId in allPermissionIds.Except(adminPermissionIds))
+        db.RolePermissions.Add(new RolePermission { RoleId = adminRoleId, PermissionId = permissionId });
+
+    await db.SaveChangesAsync();
 
     const string adminEmail = "admin@bakery.com";
     const string adminPassword = "Admin1234!";

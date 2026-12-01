@@ -26,7 +26,7 @@ namespace WebApplication2.Controllers
         // GET: api/AdminsSessions
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<List<AdminSessionDto>>> GetAdminSessions()
+        public async Task<ActionResult<List<AdminSessionReadDto>>> GetAdminSessions()
         {
             var result = await _adminsSessionsService.GetAllAdminSessionsAsync();
 
@@ -62,7 +62,7 @@ namespace WebApplication2.Controllers
         // GET: api/AdminsSessions/5
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<AdminSessionDto>> GetAdminSession(int id)
+        public async Task<ActionResult<AdminSessionReadDto>> GetAdminSession(int id)
         {
             var result = await _adminsSessionsService.GetAdminSessionByIdAsync(id);
 
@@ -77,68 +77,5 @@ namespace WebApplication2.Controllers
             });
         }
 
-        // POST: api/AdminsSessions
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<AdminSessionDto>> CreateAdminSession(CreateAdminSessionDto sessionDto)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var result = await _adminsSessionsService.CreateAdminSessionAsync(sessionDto);
-
-            if (result.Success)
-                return StatusCode(result.StatusCode, result.Data);
-
-            return StatusCode(result.StatusCode, new
-            {
-                success = false,
-                message = result.Message,
-                errors = result.Errors
-            });
-        }
-
-        // PUT: api/AdminsSessions/5
-        [HttpPut("{id}")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> UpdateAdminSession(int id, UpdateAdminSessionDto sessionDto)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var result = await _adminsSessionsService.UpdateAdminSessionAsync(id, sessionDto);
-
-            if (result.Success)
-                return StatusCode(result.StatusCode, result.Data);
-
-            return StatusCode(result.StatusCode, new
-            {
-                success = false,
-                message = result.Message,
-                errors = result.Errors
-            });
-        }
-
-        // DELETE: api/AdminsSessions/5
-        [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> DeleteAdminSession(int id)
-        {
-            var result = await _adminsSessionsService.DeleteAdminSessionAsync(id);
-
-            if (result.Success)
-                return StatusCode(result.StatusCode, result.Data);
-
-            return StatusCode(result.StatusCode, new
-            {
-                success = false,
-                message = result.Message,
-                errors = result.Errors
-            });
-        }
     }
 }

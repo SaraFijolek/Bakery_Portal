@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using WebApplication2.DTO;
 using WebApplication2.Properties.Services.Interfaces;
 
@@ -12,18 +13,20 @@ namespace WebApplication2.Controllers
     {
         private readonly IUserService _userService;
         private readonly ILogger<UsersController> _logger;
+        private readonly IWebHostEnvironment _env;
 
-        public UsersController(IUserService userService, ILogger<UsersController> logger)
+        public UsersController(IUserService userService, ILogger<UsersController> logger, IWebHostEnvironment env)
         {
             _userService = userService;
             _logger = logger;
+            _env = env;
         }
 
         [HttpGet]
         [AllowAnonymous]
         public async Task<ActionResult> GetUsers([FromQuery] UserQueryDto query)
         {
-            
+
             if (query.PageSize > 100) query.PageSize = 100;
             if (query.PageSize < 1) query.PageSize = 10;
             if (query.Page < 1) query.Page = 1;
@@ -67,7 +70,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles ="Admin")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult> CreateUser([FromBody] UserCreateDto userCreateDto)
         {
             if (!ModelState.IsValid)
@@ -96,7 +99,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles ="Admin,User")]
+        [Authorize(Roles = "Admin,User")]
         public async Task<ActionResult> UpdateUser(string id, [FromBody] UserUpdateDto userUpdateDto)
         {
             if (string.IsNullOrEmpty(id))
@@ -138,7 +141,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles ="Admin,User")]
+        [Authorize(Roles = "Admin,User")]
         public async Task<ActionResult> DeleteUser(string id)
         {
             if (string.IsNullOrEmpty(id))
@@ -172,7 +175,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPatch("{id}/status")]
-        [Authorize(Roles =  "Admin,User")]
+        [Authorize(Roles = "Admin,User")]
         public async Task<ActionResult> UpdateUserStatus(string id, [FromBody] bool isActive)
         {
             if (string.IsNullOrEmpty(id))
@@ -204,5 +207,83 @@ namespace WebApplication2.Controllers
                 errors = result.Errors
             });
         }
+
+
+        [HttpPost("{id}/avatar")]
+        [Authorize(Roles = "Admin,User")]
+        [RequestSizeLimit(5_000_000)]
+        [Consumes("multipart/form-data")]
+        public async Task<ActionResult> UploadAvatar(
+            string id,
+            IFormFile avatar)
+        {
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (currentUserId != id && !User.IsInRole("Admin"))
+                return Forbid();
+
+            if (avatar == null || avatar.Length == 0)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Nie wybrano pliku."
+                });
+            }
+
+            var allowed = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+
+            var ext = Path.GetExtension(avatar.FileName).ToLowerInvariant();
+
+            if (!allowed.Contains(ext))
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Dozwolone formaty: JPG, PNG, WEBP."
+                });
+            }
+
+            var webRoot = _env.WebRootPath ??
+                Path.Combine(_env.ContentRootPath, "wwwroot");
+
+            var dir = Path.Combine(webRoot, "avatars");
+
+            Directory.CreateDirectory(dir);
+
+            var fileName = $"{id}_{Guid.NewGuid():N}{ext}";
+
+            var filePath = Path.Combine(dir, fileName);
+
+            await using (var stream = new FileStream(
+                filePath,
+                FileMode.Create))
+            {
+                await avatar.CopyToAsync(stream);
+            }
+
+            var url = $"/avatars/{fileName}";
+
+            var result = await _userService.UpdateAvatarAsync(id, url);
+
+            if (result.Success)
+            {
+                return Ok(new
+                {
+                    success = true,
+                    message = "Zdjęcie profilowe zostało zapisane.",
+                    avatarUrl = url
+                });
+            }
+
+            return StatusCode(result.StatusCode, new
+            {
+                success = false,
+                message = result.Message,
+                errors = result.Errors
+            });
+        }
+
+
     }
 }

@@ -10,6 +10,7 @@ namespace WebApplication2.Properties.Models
     {
             [MaxLength(255)]
             public string? AvatarUrl { get; set; }
+            public bool IsActive { get; set; } = true;
 
             // Logowanie społecznościowe
             [Required]
@@ -87,6 +88,8 @@ namespace WebApplication2.Properties.Models
         public ICollection<AdminAuditLog> AdminAuditLogs { get; set; }
 
         public ICollection<UserModeration> UserModerations { get; set; }
+
+        public ICollection<UserModeration> UserModerationsReceived { get; set; }
 
         public ICollection<AdModeration> AdModerations { get; set; }
 

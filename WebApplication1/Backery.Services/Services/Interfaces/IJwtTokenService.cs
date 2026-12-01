@@ -2,6 +2,6 @@
 
 public interface IJwtTokenService
 {
-    string CreateToken(string userId, IList<string> roles);
+    (string Token, string Jti, DateTime ExpiresAt) CreateToken(string userId, IList<string> roles);
 
 }

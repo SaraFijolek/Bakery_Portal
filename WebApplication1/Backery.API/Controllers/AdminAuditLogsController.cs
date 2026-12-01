@@ -43,7 +43,7 @@ namespace WebApplication2.Controllers
         // GET: api/AdminAuditLogs/5
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<AdminAuditLogDto>> GetAdminAuditLog(int id)
+        public async Task<ActionResult<AdminAuditLogResponseDto>> GetAdminAuditLog(int id)
         {
             var result = await _adminAuditLogsService.GetAdminAuditLogByIdDtoAsync(id);
 
@@ -61,7 +61,7 @@ namespace WebApplication2.Controllers
         // POST: api/AdminAuditLogs
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<AdminAuditLogDto>> CreateAdminAuditLog(CreateAdminAuditLogDto createDto)
+        public async Task<ActionResult<AdminAuditLogResponseDto>> CreateAdminAuditLog(CreateAdminAuditLogDto createDto)
         {
             var result = await _adminAuditLogsService.CreateAdminAuditLogAsync(createDto);
 

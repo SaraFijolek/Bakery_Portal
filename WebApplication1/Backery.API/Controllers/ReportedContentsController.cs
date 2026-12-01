@@ -27,7 +27,7 @@ namespace WebApplication2.Controllers
         // GET: api/ReportedContents
         [HttpGet]
         [Authorize(Roles = "Admin,User")]
-        public async Task<ActionResult<IEnumerable<ReportedContentDto>>> GetReportedContents()
+        public async Task<ActionResult<IEnumerable<ReportedContentReadDto>>> GetReportedContents()
         {
             var result = await _reportedContentsService.GetReportedContentsAsync();
             if (result.Success)
@@ -44,7 +44,7 @@ namespace WebApplication2.Controllers
         // GET: api/ReportedContents/5
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin,User")]
-        public async Task<ActionResult<ReportedContentDto>> GetReportedContent(int id)
+        public async Task<ActionResult<ReportedContentReadDto>> GetReportedContent(int id)
         {
             var result = await _reportedContentsService.GetReportedContentAsync(id);
             if (result.Success)
@@ -61,7 +61,7 @@ namespace WebApplication2.Controllers
         // POST: api/ReportedContents
         [HttpPost]
         [Authorize(Roles = "User")]
-        public async Task<ActionResult<ReportedContentDto>> CreateReportedContent(CreateReportedContentDto createDto)
+        public async Task<ActionResult<ReportedContentReadDto>> CreateReportedContent(CreateReportedContentDto createDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(new
@@ -89,7 +89,7 @@ namespace WebApplication2.Controllers
         // PUT: api/ReportedContents/5
         [HttpPut("{id}")]
         [Authorize(Roles = "User")]
-        public async Task<ActionResult<ReportedContentDto>> UpdateReportedContent(int id, UpdateReportedContentDto updateDto)
+        public async Task<ActionResult<ReportedContentReadDto>> UpdateReportedContent(int id, UpdateReportedContentDto updateDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(new

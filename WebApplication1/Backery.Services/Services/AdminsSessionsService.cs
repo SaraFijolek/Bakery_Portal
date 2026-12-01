@@ -162,84 +162,40 @@ namespace WebApplication2.Properties.Services
             }
         }
 
-        public async Task<AdminSessionService<bool>> UpdateAdminSessionAsync(int id, UpdateAdminSessionDto sessionDto)
+        public async Task<AdminSessionService<bool>> EndActiveSessionAsync(string adminId)
         {
             try
             {
-                var existingSession = await _context.AdminSessions.FindAsync(id);
-                if (existingSession == null)
-                {
-                    return AdminSessionService<bool>.BadResult(
-                        $"Admin session with ID {id} not found",
-                        404);
-                }
+                var session = await _context.AdminSessions
+                    .Where(s => s.AdminId == adminId && s.IsActive)
+                    .OrderByDescending(s => s.CreatedAt)
+                    .FirstOrDefaultAsync();
 
-                AdminSessionMapper.UpdateModel(existingSession, sessionDto);
-
-                try
-                {
-                    await _context.SaveChangesAsync();
-
-                    return AdminSessionService<bool>.GoodResult(
-                        "Admin session updated successfully",
-                        200,
-                        true);
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!await AdminSessionExistsAsync(id))
-                    {
-                        return AdminSessionService<bool>.BadResult(
-                            $"Admin session with ID {id} not found",
-                            404);
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                return AdminSessionService<bool>.BadResult(
-                    "Error occurred while updating admin session",
-                    500,
-                    new List<string> { ex.Message });
-            }
-        }
-
-        public async Task<AdminSessionService<bool>> DeleteAdminSessionAsync(int id)
-        {   
-            try
-            {
-                var session = await _context.AdminSessions.FindAsync(id);
                 if (session == null)
                 {
                     return AdminSessionService<bool>.BadResult(
-                        $"Admin session with ID {id} not found",
-                        404);
+                        "No active session found for this admin",
+                        404,
+                        data: false);
                 }
 
-                _context.AdminSessions.Remove(session);
+                session.IsActive = false;
+                session.LoggedOutAt = DateTime.Now;
                 await _context.SaveChangesAsync();
 
                 return AdminSessionService<bool>.GoodResult(
-                    "Admin session deleted successfully",
+                    "Admin session ended successfully",
                     200,
                     true);
             }
             catch (Exception ex)
             {
                 return AdminSessionService<bool>.BadResult(
-                    "Error occurred while deleting admin session",
+                    "Error occurred while ending admin session",
                     500,
-                    new List<string> { ex.Message });
+                    new List<string> { ex.Message },
+                    false);
             }
-        }
-
-        public async Task<bool> AdminSessionExistsAsync(int id)
-        {
-            return await _context.AdminSessions.AnyAsync(e => e.SessionId == id);
         }
     }
 }

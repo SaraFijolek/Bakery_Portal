@@ -327,12 +327,11 @@ namespace WebApplication2.Properties.Services
                     Email = moderation.User.Email
                     // Add other properties as needed
                 } : null,
-                Admin = moderation.Admin != null ? new AdminDto
+                Admin = moderation.Admin != null ? new UserDto
                 {
-                    AdminId = moderation.Admin.AdminId,
-                    Username = moderation.Admin.Name,
+                    UserId = moderation.AdminId,
+                    Username = moderation.Admin.UserName,
                     Email = moderation.Admin.Email
-                    // Add other properties as needed
                 } : null
             };
         }
@@ -351,7 +350,7 @@ namespace WebApplication2.Properties.Services
                 ExpiresAt = moderation.ExpiresAt,
                 IsActive = moderation.IsActive,
                 UserName = moderation.User?.UserName ?? "Unknown",
-                AdminName = moderation.Admin?.Name ?? "Unknown"
+                AdminName = moderation.Admin?.UserName ?? "Unknown"
             };
         }
     }

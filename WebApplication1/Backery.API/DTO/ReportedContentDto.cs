@@ -19,7 +19,7 @@ namespace WebApplication2.DTO
 
         // Navigation properties data
         public UserDto ReporterUser { get; set; }
-        public AdminDto Admin { get; set; }
+        public UserDto Admin { get; set; }
     }
 
     public class CreateReportedContentDto

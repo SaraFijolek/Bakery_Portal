@@ -2,18 +2,13 @@
 
 namespace WebApplication2.DTO
 {
-    public class AdModerationReadDto
+    public class AdModerationDto
     {
         public int ModerationId { get; set; }
         public int AdId { get; set; }
-        public int AdminId { get; set; }
         public string Action { get; set; }
         public string Reason { get; set; }
         public DateTime CreatedAt { get; set; }
-
-        // Navigation properties data
-        public AdDto Ad { get; set; }
-        public AdminDto Admin { get; set; }
     }
 
     public class CreateAdModerationDto

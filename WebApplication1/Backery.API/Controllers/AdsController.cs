@@ -20,10 +20,10 @@ namespace WebApplication2.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,User")]
-        public async Task<ActionResult> GetAds()
+        [AllowAnonymous]
+        public async Task<ActionResult> GetAds([FromQuery] string? search = null, [FromQuery] int? categoryId = null, [FromQuery] string? userId = null)
         {
-            var result = await _adsService.GetAllAdsAsync();
+            var result = await _adsService.GetAllAdsAsync(search, categoryId);
 
             if (result.Success)
                 return StatusCode(result.StatusCode, result.Data);

@@ -14,8 +14,8 @@ namespace WebApplication2.DTO
         public string UserAgent { get; set; }
         public DateTime CreatedAt { get; set; }
 
-        // Zagnieżdżone dane administratora
-        public AdminDto Admin { get; set; }
+        public string AdminUsername { get; set; }
+        public string AdminEmail { get; set; }
     }
 
     // DTO dla tworzenia nowego AdminAuditLog

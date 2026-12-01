@@ -2,10 +2,12 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Mail;
+using System.Security.Claims;
 using WebApplication2.Backery.API.DTO;
 using WebApplication2.Backery.Services.Services.Interfaces;
 using WebApplication2.Properties.DTOs;
 using WebApplication2.Properties.Models;
+using WebApplication2.Properties.Services.Interfaces;
 
 namespace WebApplication2.Backery.API.Controllers;
 
@@ -18,13 +20,32 @@ public class AccountController : ControllerBase
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
     private readonly IJwtTokenService _tokenService;
+    private readonly IAdminsSessionsService _adminsSessionsService;
 
     public AccountController(IJwtTokenService tokenService,
-        UserManager<User> userManager, SignInManager<User> signInManager)
+        UserManager<User> userManager, SignInManager<User> signInManager,
+        IAdminsSessionsService adminsSessionsService)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _tokenService = tokenService;
+        _adminsSessionsService = adminsSessionsService;
+    }
+
+    private async Task RecordAdminSessionAsync(User user, IList<string> roles, string jti, DateTime expiresAt)
+    {
+        if (!roles.Contains("Admin"))
+            return;
+
+        await _adminsSessionsService.CreateAdminSessionAsync(new CreateAdminSessionDto
+        {
+            AdminId = user.Id,
+            SessionToken = jti,
+            IpAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            UserAgent = Request.Headers.UserAgent.ToString() is { Length: > 0 } ua ? ua : "unknown",
+            ExpiresAt = expiresAt,
+            IsActive = true
+        });
     }
 
     [AllowAnonymous]
@@ -56,7 +77,8 @@ public class AccountController : ControllerBase
             return Ok(new { requires2FA = true });
         }
         var roles = await _userManager.GetRolesAsync(user);
-        var token = _tokenService.CreateToken(user.Id, roles);
+        var (token, jti, expiresAt) = _tokenService.CreateToken(user.Id, roles);
+        await RecordAdminSessionAsync(user, roles, jti, expiresAt);
 
         user.LastLogin = DateTime.Now;
 
@@ -89,8 +111,20 @@ public class AccountController : ControllerBase
             return BadRequest();
         }
 
-        var token = _tokenService.CreateToken(user.Id, roles);
+        var (token, jti, expiresAt) = _tokenService.CreateToken(user.Id, roles);
+        await RecordAdminSessionAsync(user, roles, jti, expiresAt);
         return Ok(new { access_token = token });
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+            await _adminsSessionsService.EndActiveSessionAsync(userId);
+
+        return Ok();
     }
 
     [AllowAnonymous]

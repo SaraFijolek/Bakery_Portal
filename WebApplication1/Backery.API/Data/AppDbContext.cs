@@ -23,12 +23,13 @@ namespace WebApplication2.Properties.Data
         public DbSet<UserSocialAuth> UserSocialAuths { get; set; }
 
         public DbSet<AdminAuditLog> AdminAuditLogs { get; set; }
-        public DbSet<AdminPermission> AdminPermissions { get; set; }
-        public DbSet<AdminRolePermission> AdminRolePermissions { get; set; }
 
         public DbSet<UserModeration> UserModerations { get; set; }
         public DbSet<AdModeration> AdModerations { get; set; }
         public DbSet<ReportedContent> ReportedContents { get; set; }
+
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 

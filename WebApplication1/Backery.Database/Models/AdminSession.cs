@@ -30,8 +30,10 @@ namespace WebApplication2.Properties.Models
         [Required]
         public bool IsActive { get; set; } = true;
 
+        public DateTime? LoggedOutAt { get; set; }
+
         // Navigation properties
         [ForeignKey("AdminId")]
-        public virtual Admin Admin { get; set; }
+        public virtual User Admin { get; set; }
     }
 }

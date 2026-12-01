@@ -16,23 +16,21 @@ public class JwtTokenService : IJwtTokenService
         _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Key"]));
     }
 
-    public string CreateToken(string userId, IList<string> roles)
+    public (string Token, string Jti, DateTime ExpiresAt) CreateToken(string userId, IList<string> roles)
     {
         var credentials = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);
+        var jti = Guid.NewGuid().ToString();
 
         var claims = new List<Claim>
         {
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim(JwtRegisteredClaimNames.Jti, jti),
             new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
-            
         };
 
         foreach (var role in roles)
         {
-            Console.WriteLine($"[TOKEN] Adding role: {role}");
             claims.Add(new Claim(ClaimTypes.Role, role));
         }
-
 
         var expirationDate = DateTime.Now.AddHours(1);
 
@@ -47,6 +45,6 @@ public class JwtTokenService : IJwtTokenService
 
         var token = tokenHandler.CreateToken(tokenDescriptor);
 
-        return tokenHandler.WriteToken(token);
+        return (tokenHandler.WriteToken(token), jti, expirationDate);
     }
 }

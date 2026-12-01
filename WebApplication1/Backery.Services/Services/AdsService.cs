@@ -59,14 +59,35 @@ namespace WebApplication2.Properties.Services
             _emailSender = emailSender;
         }
 
-        public async Task<AdService<IEnumerable<AdResponseDto>>> GetAllAdsAsync()
+        public async Task<AdService<IEnumerable<AdResponseDto>>> GetAllAdsAsync(string? search = null, int? categoryId = null, string? userId = null)
         {
             try
             {
-                var ads = await _context.Ads
+                var query = _context.Ads
                     .Include(a => a.User)
                     .Include(a => a.Subcategory)
-                    .ToListAsync();
+                    .ThenInclude(a=>a.Category)
+                    .AsQueryable();
+
+                if (categoryId.HasValue)
+                {
+                    query = query.Where(a => a.Subcategory.CategoryId == categoryId.Value);
+                }
+                if (!string.IsNullOrEmpty(userId))
+                {
+                    query = query.Where(a => a.UserId == userId);
+                }
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    var term = search.Trim();
+                    query = query.Where(a =>
+                        a.Title.Contains(term) ||
+                        (a.Description != null && a.Description.Contains(term)) ||
+                        (a.Location != null && a.Location.Contains(term)));
+                }
+
+                var ads = await query.ToListAsync();
 
                 var adResponseDtos = ads.Select(a => new AdResponseDto
                 {

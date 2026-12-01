@@ -11,8 +11,6 @@ namespace WebApplication2.Properties.Services.Interfaces
         Task<AdminSessionService<List<AdminSessionListDto>>> GetAllAdminSessionsListAsync();
         Task<AdminSessionService<AdminSessionReadDto>> GetAdminSessionByIdAsync(int id);
         Task<AdminSessionService<AdminSessionReadDto>> CreateAdminSessionAsync(CreateAdminSessionDto sessionDto);
-        Task<AdminSessionService<bool>> UpdateAdminSessionAsync(int id, UpdateAdminSessionDto sessionDto);
-        Task<AdminSessionService<bool>> DeleteAdminSessionAsync(int id);
-        Task<bool> AdminSessionExistsAsync(int id);
+        Task<AdminSessionService<bool>> EndActiveSessionAsync(string adminId);
     }
 }

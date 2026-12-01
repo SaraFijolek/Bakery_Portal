@@ -35,10 +35,13 @@ namespace WebApplication2.Tests.Controllers
             };
 
             _serviceMock
-                .Setup(x => x.GetAllAdsAsync())
-                .ReturnsAsync(
-                    AdService<IEnumerable<AdResponseDto>>
-                        .GoodResult("Success", 200, ads));
+      .Setup(x => x.GetAllAdsAsync(
+          It.IsAny<string?>(),
+          It.IsAny<int?>(),
+          It.IsAny<string?>()))
+      .ReturnsAsync(
+          AdService<IEnumerable<AdResponseDto>>
+              .GoodResult("Success", 200, ads));
 
             // Act
             var result = await _controller.GetAds();

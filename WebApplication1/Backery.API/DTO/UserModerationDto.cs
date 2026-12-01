@@ -63,7 +63,7 @@ namespace WebApplication2.DTO
 
         public UserDto? User { get; set; }
 
-        public AdminDto? Admin { get; set; }
+        public UserDto? Admin { get; set; }
     }
 
 

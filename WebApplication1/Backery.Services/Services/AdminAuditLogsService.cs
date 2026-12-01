@@ -116,12 +116,8 @@ namespace WebApplication2.Properties.Services
                         IpAddress = log.IpAddress,
                         UserAgent = log.UserAgent,
                         CreatedAt = log.CreatedAt,
-                        Admin = new AdminDto
-                        {
-                            AdminId = log.Admin.AdminId,
-                            Username = log.Admin.Name,
-                            Email = log.Admin.Email,
-                        }
+                        AdminUsername = log.Admin.UserName,
+                        AdminEmail = log.Admin.Email
                     })
                     .FirstOrDefaultAsync();
 

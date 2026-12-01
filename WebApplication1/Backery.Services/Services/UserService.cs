@@ -93,7 +93,9 @@ namespace WebApplication2.Properties.Services
                         Name = u.UserName,
                         Email = u.Email,
                         CreatedAt = u.CreatedAt,
-                        Phone = u.PhoneNumber
+                        Phone = u.PhoneNumber,
+                        AvatarUrl = u.AvatarUrl,
+                        IsActive = u.IsActive
                     })
                     .ToListAsync();
 
@@ -133,7 +135,9 @@ namespace WebApplication2.Properties.Services
                         Name = u.UserName,
                         Email = u.Email,
                         CreatedAt = u.CreatedAt,
-                        Phone = u.PhoneNumber
+                        Phone = u.PhoneNumber,
+                        AvatarUrl = u.AvatarUrl,
+                        IsActive = u.IsActive
                     })
                     .FirstOrDefaultAsync();
 
@@ -197,7 +201,9 @@ namespace WebApplication2.Properties.Services
                     Name = user.UserName,
                     Email = user.Email,
                     CreatedAt = user.CreatedAt,
-                    Phone = user.PhoneNumber
+                    Phone = user.PhoneNumber,
+                    AvatarUrl = user.AvatarUrl,
+                    IsActive = user.IsActive
                 };
 
                 return UsersService<UserResponseDto>.GoodResult(
@@ -229,6 +235,7 @@ namespace WebApplication2.Properties.Services
                     );
                 }
 
+
                 var existingUser = await _context.Users
                     .FirstOrDefaultAsync(u => u.Email == userUpdateDto.Email && u.Id != id);
 
@@ -250,6 +257,7 @@ namespace WebApplication2.Properties.Services
                     user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(userUpdateDto.Password);
                 }
 
+
                 await _context.SaveChangesAsync();
 
                 return UsersService<bool>.GoodResult(
@@ -267,6 +275,8 @@ namespace WebApplication2.Properties.Services
                 );
             }
         }
+
+
 
         public async Task<UsersService<bool>> DeleteUserAsync(string id)
         {
@@ -299,6 +309,7 @@ namespace WebApplication2.Properties.Services
                 );
             }
         }
+   
 
         public async Task<UsersService<bool>> UpdateUserStatusAsync(string id, bool isActive)
         {
@@ -313,7 +324,7 @@ namespace WebApplication2.Properties.Services
                     );
                 }
 
-                
+                user.IsActive = isActive;
 
                 await _context.SaveChangesAsync();
 
@@ -332,5 +343,43 @@ namespace WebApplication2.Properties.Services
                 );
             }
         }
+
+        public async Task<UsersService<string?>> UpdateAvatarAsync(string id, string avatarUrl)
+        {
+            try
+            {
+                var user = await _context.Users.FindAsync(id);
+                if (user == null)
+                {
+                    return UsersService<string?>.BadResult(
+                        "Użytkownik nie został znaleziony",
+                        (int)HttpStatusCode.NotFound
+                    );
+                }
+
+                user.AvatarUrl = avatarUrl;
+
+                await _context.SaveChangesAsync();
+
+                return UsersService<string?>.GoodResult(
+                    "Zdjęcie profilowe zapisane",
+                    (int)HttpStatusCode.OK,
+                    avatarUrl
+                );
+            }
+            catch (Exception ex)
+            {
+                return UsersService<string?>.BadResult(
+                    "Błąd podczas zapisywania zdjęcia",
+                    (int)HttpStatusCode.InternalServerError,
+                    new List<string> { ex.Message }
+                );
+            }
+        }
     }
 }
+
+
+
+
+

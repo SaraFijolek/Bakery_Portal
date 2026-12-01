@@ -11,7 +11,8 @@ namespace WebApplication2.Properties.Services.Interfaces
     public interface IAdsService
     {
 
-        Task<AdService<IEnumerable<AdResponseDto>>> GetAllAdsAsync();
+        Task<AdService<IEnumerable<AdResponseDto>>> GetAllAdsAsync(string? search = null, int? categoryId = null, string? userId = null);
+
 
         Task<AdService<AdResponseDto>> GetAdByIdAsync(int id);
         Task<AdService<AdResponseDto>> CreateAdAsync(AdCreateDto dto);

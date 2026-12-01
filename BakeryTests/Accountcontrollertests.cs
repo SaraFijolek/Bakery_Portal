@@ -1,12 +1,15 @@
 using FluentAssertions;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
+using System.Security.Claims;
 using WebApplication2.Backery.API.Controllers;
 using WebApplication2.Backery.API.DTO;
 using WebApplication2.Backery.Services.Services.Interfaces;
 using WebApplication2.Properties.DTOs;
 using WebApplication2.Properties.Models;
+using WebApplication2.Properties.Services.Interfaces;
 
 namespace WebApplication2.Tests.Controllers;
 
@@ -17,6 +20,7 @@ public class AccountControllerTests
     private readonly Mock<UserManager<User>> _userManagerMock;
     private readonly Mock<SignInManager<User>> _signInManagerMock;
     private readonly Mock<IJwtTokenService> _tokenServiceMock;
+    private readonly Mock<IAdminsSessionsService> _adminsSessionsServiceMock;
     private readonly AccountController _sut;
 
     public AccountControllerTests()
@@ -33,11 +37,19 @@ public class AccountControllerTests
             claimsFactory.Object, null, null, null, null);
 
         _tokenServiceMock = new Mock<IJwtTokenService>();
+        _adminsSessionsServiceMock = new Mock<IAdminsSessionsService>();
 
         _sut = new AccountController(
             _tokenServiceMock.Object,
             _userManagerMock.Object,
-            _signInManagerMock.Object);
+            _signInManagerMock.Object,
+            _adminsSessionsServiceMock.Object)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext()
+            }
+        };
     }
 
     // ── LoginAsync ────────────────────────────────────────────────────────────
@@ -92,7 +104,8 @@ public class AccountControllerTests
         _userManagerMock.Setup(m => m.CheckPasswordAsync(user, "pass")).ReturnsAsync(true);
         _userManagerMock.Setup(m => m.GetTwoFactorEnabledAsync(user)).ReturnsAsync(false);
         _userManagerMock.Setup(m => m.GetRolesAsync(user)).ReturnsAsync(new List<string> { "User" });
-        _tokenServiceMock.Setup(t => t.CreateToken("uid-1", It.IsAny<IList<string>>())).Returns("jwt-token");
+        _tokenServiceMock.Setup(t => t.CreateToken("uid-1", It.IsAny<IList<string>>()))
+            .Returns(("jwt-token", "jti-1", DateTime.Now.AddHours(1)));
 
         var result = await _sut.LoginAsync(new LoginDto { Email = "x@x.com", Password = "pass" });
 
@@ -100,6 +113,28 @@ public class AccountControllerTests
         var val = ok.Value!;
         val.GetType().GetProperty("access_token")!.GetValue(val).Should().Be("jwt-token");
         val.GetType().GetProperty("userId")!.GetValue(val).Should().Be("uid-1");
+
+        _adminsSessionsServiceMock.Verify(
+            s => s.CreateAdminSessionAsync(It.IsAny<CreateAdminSessionDto>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task LoginAsync_AdminWithoutTwoFactor_CreatesAdminSession()
+    {
+        var user = new User { Id = "admin-1", Email = "admin@x.com" };
+        _userManagerMock.Setup(m => m.FindByEmailAsync("admin@x.com")).ReturnsAsync(user);
+        _userManagerMock.Setup(m => m.CheckPasswordAsync(user, "pass")).ReturnsAsync(true);
+        _userManagerMock.Setup(m => m.GetTwoFactorEnabledAsync(user)).ReturnsAsync(false);
+        _userManagerMock.Setup(m => m.GetRolesAsync(user)).ReturnsAsync(new List<string> { "Admin" });
+        _tokenServiceMock.Setup(t => t.CreateToken("admin-1", It.IsAny<IList<string>>()))
+            .Returns(("admin-jwt", "jti-login", DateTime.Now.AddHours(1)));
+
+        await _sut.LoginAsync(new LoginDto { Email = "admin@x.com", Password = "pass" });
+
+        _adminsSessionsServiceMock.Verify(
+            s => s.CreateAdminSessionAsync(It.Is<CreateAdminSessionDto>(
+                d => d.AdminId == "admin-1" && d.SessionToken == "jti-login" && d.IsActive)),
+            Times.Once);
     }
 
     // ── Login2FAAsync ─────────────────────────────────────────────────────────
@@ -150,12 +185,32 @@ public class AccountControllerTests
         _userManagerMock
             .Setup(m => m.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultEmailProvider, "123456"))
             .ReturnsAsync(true);
-        _tokenServiceMock.Setup(t => t.CreateToken("admin-1", It.IsAny<IList<string>>())).Returns("admin-jwt");
+        _tokenServiceMock.Setup(t => t.CreateToken("admin-1", It.IsAny<IList<string>>()))
+            .Returns(("admin-jwt", "jti-admin-1", DateTime.Now.AddHours(1)));
 
         var result = await _sut.Login2FAAsync(new Login2FADto { Email = "admin@x.com", Code2FA = "123456" });
 
         var ok = result.Should().BeOfType<OkObjectResult>().Subject;
         ok.Value!.GetType().GetProperty("access_token")!.GetValue(ok.Value).Should().Be("admin-jwt");
+
+        _adminsSessionsServiceMock.Verify(
+            s => s.CreateAdminSessionAsync(It.Is<CreateAdminSessionDto>(
+                d => d.AdminId == "admin-1" && d.SessionToken == "jti-admin-1")),
+            Times.Once);
+    }
+
+    // ── Logout ────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task Logout_EndsActiveSessionForCurrentUser()
+    {
+        _sut.ControllerContext.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity(
+            new[] { new Claim(ClaimTypes.NameIdentifier, "admin-1") }));
+
+        var result = await _sut.Logout();
+
+        result.Should().BeOfType<OkResult>();
+        _adminsSessionsServiceMock.Verify(s => s.EndActiveSessionAsync("admin-1"), Times.Once);
     }
 
     // ── RegisterAsync ─────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using WebApplication2.Controllers;
 using WebApplication2.Properties.DTOs;
@@ -55,6 +55,41 @@ namespace WebApplication2.Tests.Controllers
         }
 
         [Fact]
+        public async Task GetAdminSessionsList_Returns200_WithLoginAndLogoutTimestamps()
+        {
+            // Arrange
+            var sessions = new List<AdminSessionListDto>
+            {
+                new AdminSessionListDto
+                {
+                    SessionId = 1,
+                    AdminId = "admin1",
+                    AdminEmail = "admin@test.com",
+                    CreatedAt = new DateTime(2026, 1, 1, 10, 0, 0),
+                    LoggedOutAt = new DateTime(2026, 1, 1, 11, 0, 0),
+                    IsActive = false
+                }
+            };
+
+            _serviceMock
+                .Setup(x => x.GetAllAdminSessionsListAsync())
+                .ReturnsAsync(
+                    AdminSessionService<List<AdminSessionListDto>>
+                        .GoodResult("OK", 200, sessions));
+
+            // Act
+            var result = await _controller.GetAdminSessionsList();
+
+            // Assert
+            var objectResult = Assert.IsType<ObjectResult>(result.Result);
+            var returnedData =
+                Assert.IsAssignableFrom<List<AdminSessionListDto>>(objectResult.Value);
+
+            Assert.Equal(new DateTime(2026, 1, 1, 11, 0, 0), returnedData.Single().LoggedOutAt);
+            Assert.False(returnedData.Single().IsActive);
+        }
+
+        [Fact]
         public async Task GetAdminSession_Returns404_WhenNotFound()
         {
             // Arrange
@@ -69,137 +104,6 @@ namespace WebApplication2.Tests.Controllers
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result.Result);
-            Assert.Equal(404, objectResult.StatusCode);
-        }
-
-        [Fact]
-        public async Task CreateAdminSession_Returns201_WhenCreated()
-        {
-            // Arrange
-            var dto = new CreateAdminSessionDto
-            {
-                AdminId = "admin1",
-                SessionToken = "token123",
-                ExpiresAt = DateTime.UtcNow.AddDays(1)
-            };
-
-            var createdDto = new AdminSessionReadDto
-            {
-                SessionId = 1,
-                AdminId = dto.AdminId,
-                SessionToken = dto.SessionToken
-            };
-
-            _serviceMock
-                .Setup(x => x.CreateAdminSessionAsync(dto))
-                .ReturnsAsync(
-                    AdminSessionService<AdminSessionReadDto>
-                        .GoodResult("Created", 201, createdDto));
-
-            // Act
-            var result = await _controller.CreateAdminSession(dto);
-
-            // Assert
-            var objectResult = Assert.IsType<ObjectResult>(result.Result);
-            Assert.Equal(201, objectResult.StatusCode);
-
-            var value =
-                Assert.IsType<AdminSessionReadDto>(objectResult.Value);
-
-            Assert.Equal(1, value.SessionId);
-        }
-
-        [Fact]
-        public async Task CreateAdminSession_ReturnsBadRequest_WhenModelStateInvalid()
-        {
-            // Arrange
-            _controller.ModelState.AddModelError("AdminId", "Required");
-
-            var dto = new CreateAdminSessionDto();
-
-            // Act
-            var result = await _controller.CreateAdminSession(dto);
-
-            // Assert
-            Assert.IsType<BadRequestObjectResult>(result.Result);
-        }
-
-        [Fact]
-        public async Task UpdateAdminSession_Returns200_WhenUpdated()
-        {
-            // Arrange
-            var dto = new UpdateAdminSessionDto
-            {
-                AdminId = "admin1",
-                SessionToken = "newToken",
-                ExpiresAt = DateTime.UtcNow.AddDays(1),
-                IsActive = true
-            };
-
-            _serviceMock
-                .Setup(x => x.UpdateAdminSessionAsync(1, dto))
-                .ReturnsAsync(
-                    AdminSessionService<bool>
-                        .GoodResult("Updated", 200, true));
-
-            // Act
-            var result = await _controller.UpdateAdminSession(1, dto);
-
-            // Assert
-            var objectResult = Assert.IsType<ObjectResult>(result);
-            Assert.Equal(200, objectResult.StatusCode);
-            Assert.Equal(true, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task UpdateAdminSession_ReturnsBadRequest_WhenModelStateInvalid()
-        {
-            // Arrange
-            _controller.ModelState.AddModelError("SessionToken", "Required");
-
-            var dto = new UpdateAdminSessionDto();
-
-            // Act
-            var result = await _controller.UpdateAdminSession(1, dto);
-
-            // Assert
-            Assert.IsType<BadRequestObjectResult>(result);
-        }
-
-        [Fact]
-        public async Task DeleteAdminSession_Returns200_WhenDeleted()
-        {
-            // Arrange
-            _serviceMock
-                .Setup(x => x.DeleteAdminSessionAsync(1))
-                .ReturnsAsync(
-                    AdminSessionService<bool>
-                        .GoodResult("Deleted", 200, true));
-
-            // Act
-            var result = await _controller.DeleteAdminSession(1);
-
-            // Assert
-            var objectResult = Assert.IsType<ObjectResult>(result);
-            Assert.Equal(200, objectResult.StatusCode);
-            Assert.Equal(true, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task DeleteAdminSession_Returns404_WhenNotFound()
-        {
-            // Arrange
-            _serviceMock
-                .Setup(x => x.DeleteAdminSessionAsync(1))
-                .ReturnsAsync(
-                    AdminSessionService<bool>
-                        .BadResult("Not found", 404));
-
-            // Act
-            var result = await _controller.DeleteAdminSession(1);
-
-            // Assert
-            var objectResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(404, objectResult.StatusCode);
         }
     }

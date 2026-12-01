@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using WebApplication2.DTO;
+using System.ComponentModel.DataAnnotations;
 using WebApplication2.Properties.Models;
 
 namespace WebApplication2.Properties.DTOs
@@ -15,12 +14,14 @@ namespace WebApplication2.Properties.DTOs
         public DateTime CreatedAt { get; set; }
         public DateTime ExpiresAt { get; set; }
         public bool IsActive { get; set; }
+        public DateTime? LoggedOutAt { get; set; }
 
         // Navigation property data
-        public AdminDto Admin { get; set; }
+        public string AdminUsername { get; set; }
+        public string AdminEmail { get; set; }
     }
 
-    // DTO for creating new AdminSession
+    // DTO for creating new AdminSession (used internally when an admin logs in)
     public class CreateAdminSessionDto
     {
         [Required]
@@ -42,41 +43,6 @@ namespace WebApplication2.Properties.DTOs
         public bool IsActive { get; set; } = true;
     }
 
-    // DTO for updating AdminSession
-    public class UpdateAdminSessionDto
-    {
-        [Required]
-        public string AdminId { get; set; }
-
-        [Required]
-        [MaxLength(255)]
-        public string SessionToken { get; set; }
-
-        [MaxLength(45)]
-        public string IpAddress { get; set; }
-
-        [MaxLength(500)]
-        public string UserAgent { get; set; }
-
-        [Required]
-        public DateTime ExpiresAt { get; set; }
-
-        [Required]
-        public bool IsActive { get; set; }
-    }
-
-    // Basic Admin DTO for navigation property
-    public class AdminDto
-    {
-        public int AdminId { get; set; }
-        public string Username { get; set; }
-        public string Email { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public bool IsActive { get; set; }
-    }
-
     // Mapper class for converting between models and DTOs
     public static class AdminSessionMapper
     {
@@ -92,7 +58,9 @@ namespace WebApplication2.Properties.DTOs
                 CreatedAt = session.CreatedAt,
                 ExpiresAt = session.ExpiresAt,
                 IsActive = session.IsActive,
-               
+                LoggedOutAt = session.LoggedOutAt,
+                AdminUsername = session.Admin?.UserName,
+                AdminEmail = session.Admin?.Email
             };
         }
 
@@ -102,12 +70,11 @@ namespace WebApplication2.Properties.DTOs
             {
                 SessionId = session.SessionId,
                 AdminId = session.AdminId,
-                SessionToken = session.SessionToken,
                 IpAddress = session.IpAddress,
                 CreatedAt = session.CreatedAt,
-                ExpiresAt = session.ExpiresAt,
+                LoggedOutAt = session.LoggedOutAt,
                 IsActive = session.IsActive,
-                AdminUsername = session.Admin?.Name,
+                AdminUsername = session.Admin?.UserName,
                 AdminEmail = session.Admin?.Email
             };
         }
@@ -126,16 +93,6 @@ namespace WebApplication2.Properties.DTOs
             };
         }
 
-        public static void UpdateModel(AdminSession session, UpdateAdminSessionDto dto)
-        {
-            session.AdminId = dto.AdminId;
-            session.SessionToken = dto.SessionToken;
-            session.IpAddress = dto.IpAddress;
-            session.UserAgent = dto.UserAgent;
-            session.ExpiresAt = dto.ExpiresAt;
-            session.IsActive = dto.IsActive;
-        }
-
         public static List<AdminSessionReadDto> ToDtoList(List<AdminSession> sessions)
         {
             return sessions.Select(ToDto).ToList();
@@ -147,18 +104,15 @@ namespace WebApplication2.Properties.DTOs
         }
     }
 
-   
     public class AdminSessionListDto
     {
         public int SessionId { get; set; }
         public string AdminId { get; set; }
-        public string SessionToken { get; set; }
         public string IpAddress { get; set; }
         public DateTime CreatedAt { get; set; }
-        public DateTime ExpiresAt { get; set; }
+        public DateTime? LoggedOutAt { get; set; }
         public bool IsActive { get; set; }
 
-        
         public string AdminUsername { get; set; }
         public string AdminEmail { get; set; }
     }

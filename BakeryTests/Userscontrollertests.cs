@@ -8,6 +8,8 @@ using WebApplication2.Properties.Services;
 using WebApplication2.Properties.Services.Interfaces;
 using Xunit;
 using FluentAssertions;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Hosting;
 
 namespace WebApplication2.Tests.Controllers
 {
@@ -15,18 +17,23 @@ namespace WebApplication2.Tests.Controllers
     {
         private readonly Mock<IUserService> _userServiceMock;
         private readonly Mock<ILogger<UsersController>> _loggerMock;
+        private readonly Mock<IWebHostEnvironment> _envMock;
         private readonly UsersController _controller;
 
         public UsersControllerTests()
         {
             _userServiceMock = new Mock<IUserService>();
             _loggerMock = new Mock<ILogger<UsersController>>();
+            _envMock = new Mock<IWebHostEnvironment>();
 
             _controller = new UsersController(
                 _userServiceMock.Object,
-                _loggerMock.Object
+                _loggerMock.Object,
+                _envMock.Object
             );
         }
+        
+        
 
         [Fact]
         public async Task GetUser_ShouldReturnOk_WhenUserExists()
@@ -34,7 +41,7 @@ namespace WebApplication2.Tests.Controllers
             // Arrange
             var userId = "123";
 
-            var serviceResult = UsersService<UserResponseDto>.GoodResult(
+            var serviceResult = UsersService<UserResponseDto?>.GoodResult(
                 "OK",
                 (int)HttpStatusCode.OK,
                 new UserResponseDto

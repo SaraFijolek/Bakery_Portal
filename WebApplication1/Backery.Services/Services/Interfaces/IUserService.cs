@@ -12,5 +12,6 @@ namespace WebApplication2.Properties.Services.Interfaces
         Task<UsersService<bool>> UpdateUserAsync(string id, UserUpdateDto userUpdateDto);
         Task<UsersService<bool>> DeleteUserAsync(string id);
         Task<UsersService<bool>> UpdateUserStatusAsync(string id, bool isActive);
+        Task<UsersService<string?>> UpdateAvatarAsync(string id, string avatarUrl);
     }
 }

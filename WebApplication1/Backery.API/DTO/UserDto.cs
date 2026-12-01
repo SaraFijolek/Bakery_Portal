@@ -13,6 +13,8 @@ namespace WebApplication2.DTO
         public DateTime CreatedAt { get; set; }
        
         public string? Phone { get; set; }
+        public string? AvatarUrl { get; set; }
+        public bool IsActive { get; set; }
     }
 
     public class UserCreateDto
